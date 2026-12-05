@@ -32,7 +32,11 @@ very last word: "late."
 `main.py` (Python 3.13, standard library only, no network, no input)
 writes the entry deterministically to `$MAKEFUN_OUTPUT_DIR/entry.txt`
 (default `/output/entry.txt`), with no trailing newline — the gate
-counts every character.
+counts every character. Before it exits, it reads the file it just
+wrote back and re-checks it against the gate itself (exactly one line,
+1–140 characters, non-whitespace, no trailing newline, byte-identical
+to the entry) and exits non-zero with an error on stderr if any check
+ever fails, so a bad write can never pass silently as a valid entry.
 
 ```sh
 python3 main.py
